@@ -1,0 +1,188 @@
+"use client";
+
+import * as Dialog from "@radix-ui/react-dialog";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Command, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { profile } from "@/content/portfolio";
+import { openPalette } from "@/lib/events";
+import { isMac, useIsClient } from "@/lib/hooks";
+import { cn, SECTIONS } from "@/lib/utils";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { SectionLink } from "./SectionLink";
+import { ThemeToggle } from "./ThemeToggle";
+
+function useActiveSection(enabled: boolean) {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [enabled]);
+  return enabled ? active : null;
+}
+
+export function Navbar() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const active = useActiveSection(onHome);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const client = useIsClient();
+  const mac = client && isMac();
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+      <nav
+        aria-label="Main"
+        className={cn(
+          "mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border px-3 transition-[background-color,border-color,box-shadow] duration-500 md:px-4",
+          scrolled ? "glass border-line shadow-soft" : "border-transparent bg-transparent",
+        )}
+      >
+        <SectionLink id="top" className="group flex items-center gap-2.5 rounded-lg" aria-label={`${profile.name} — home`}>
+          <span className="flex size-8 items-center justify-center rounded-lg border border-line-strong bg-surface font-mono text-[12px] font-semibold tracking-tight shadow-soft transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg]">
+            {profile.initials}
+          </span>
+          <span className="hidden text-sm font-medium tracking-tight sm:inline">{profile.name}</span>
+        </SectionLink>
+
+        <ul className="hidden items-center gap-0.5 lg:flex">
+          {SECTIONS.map((s) => (
+            <li key={s.id}>
+              <SectionLink
+                id={s.id}
+                aria-current={active === s.id ? "true" : undefined}
+                className={cn(
+                  "relative rounded-full px-3 py-1.5 text-[13px] transition-colors",
+                  active === s.id ? "text-ink" : "text-muted hover:text-ink",
+                )}
+              >
+                {active === s.id && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 -z-10 rounded-full bg-surface-2"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                {s.label}
+              </SectionLink>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={openPalette}
+            className="hidden h-8 items-center gap-2 rounded-full border border-line bg-surface/70 pr-1.5 pl-3 text-[12px] text-muted transition-colors hover:border-line-strong hover:text-ink sm:inline-flex"
+            aria-label="Open command palette"
+          >
+            Search
+            <kbd className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-ink-2">
+              {mac ? <Command className="size-2.5" aria-hidden /> : "Ctrl"}
+              <span>K</span>
+            </kbd>
+          </button>
+          <ThemeToggle />
+          <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Trigger asChild>
+              <button
+                type="button"
+                className="inline-flex size-9 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 lg:hidden"
+                aria-label="Open menu"
+              >
+                <Menu className="size-4" aria-hidden />
+              </button>
+            </Dialog.Trigger>
+            <AnimatePresence>
+              {open && (
+                <Dialog.Portal forceMount>
+                  <Dialog.Overlay asChild>
+                    <motion.div
+                      className="fixed inset-0 z-[60] bg-bg/60 backdrop-blur-sm"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                    />
+                  </Dialog.Overlay>
+                  <Dialog.Content asChild>
+                    <motion.div
+                      className="fixed inset-x-3 top-3 z-[61] rounded-2xl border border-line bg-surface p-3 shadow-lift"
+                      initial={{ opacity: 0, y: -12, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <div className="flex items-center justify-between px-2 pb-2">
+                        <Dialog.Title className="label-mono text-muted">Navigate</Dialog.Title>
+                        <Dialog.Description className="sr-only">Site sections and links</Dialog.Description>
+                        <Dialog.Close asChild>
+                          <button
+                            type="button"
+                            className="inline-flex size-9 items-center justify-center rounded-full hover:bg-surface-2"
+                            aria-label="Close menu"
+                          >
+                            <X className="size-4" aria-hidden />
+                          </button>
+                        </Dialog.Close>
+                      </div>
+                      <ul className="grid gap-0.5">
+                        {SECTIONS.map((s, i) => (
+                          <li key={s.id}>
+                            <SectionLink
+                              id={s.id}
+                              onNavigate={() => setOpen(false)}
+                              className="flex items-baseline justify-between rounded-xl px-3 py-3 text-2xl font-medium tracking-tight hover:bg-surface-2"
+                            >
+                              {s.label}
+                              <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
+                            </SectionLink>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-2 flex items-center gap-2 border-t border-line px-2 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpen(false);
+                            openPalette();
+                          }}
+                          className="label-mono rounded-full border border-line px-3 py-2 text-ink-2"
+                        >
+                          Command palette
+                        </button>
+                        {profile.socials.github && (
+                          <a href={profile.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="ml-auto inline-flex size-9 items-center justify-center rounded-full hover:bg-surface-2">
+                            <GitHubIcon className="size-4" />
+                          </a>
+                        )}
+                        {profile.socials.linkedin && (
+                          <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="inline-flex size-9 items-center justify-center rounded-full hover:bg-surface-2">
+                            <LinkedInIcon className="size-4" />
+                          </a>
+                        )}
+                      </div>
+                    </motion.div>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              )}
+            </AnimatePresence>
+          </Dialog.Root>
+        </div>
+      </nav>
+    </header>
+  );
+}
