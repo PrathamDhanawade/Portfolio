@@ -26,7 +26,7 @@ const container: Variants = {
   show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
 };
 const line: Variants = {
-  hidden: { y: "105%" },
+  hidden: { y: "130%" },
   show: { y: "0%", transition: { duration: 1, ease: EASE } },
 };
 const fade: Variants = {
@@ -106,7 +106,7 @@ export function Hero() {
             <span className="sr-only">{profile.headline.map((h) => h.replace(/\*/g, "")).join(" ")}</span>
             <span aria-hidden className="block">
               {headlineLines.map((l, i) => (
-                <span key={i} className="block overflow-hidden pb-[0.06em]">
+                <span key={i} className="-mb-[0.16em] block overflow-hidden pb-[0.22em]">
                   <motion.span variants={line} className="block will-change-transform">
                     {parseAccent(l).map((part, j) =>
                       part.accent ? (
