@@ -85,7 +85,7 @@ function LaneLabel({ y, children }: { y: number; children: string }) {
 
 function ContextArchitecture() {
   return (
-    <svg viewBox="0 0 560 270" className="h-auto w-full" role="img" aria-label="ContextOS architecture: PDFs are ingested, embedded and stored in pgvector on Supabase; queries use hybrid retrieval fused with RRF and reranking with evidence, combined with long-term and episodic memory and a knowledge graph, and are served to AI clients over MCP.">
+    <svg viewBox="0 0 560 270" className="h-auto w-full" role="img" aria-label="ContextOS architecture: PDFs are ingested, embedded and stored in pgvector on Supabase; queries use vector and keyword search with inspectable evidence, combined with long-term and episodic memory and a knowledge graph, and are served to AI clients over MCP.">
       <LaneLabel y={30}>Ingestion</LaneLabel>
       <LaneLabel y={160}>Retrieval</LaneLabel>
 
@@ -94,7 +94,7 @@ function ContextArchitecture() {
       <Flow d="M 178 72 L 200 72" />
       <Flow d="M 274 72 L 306 72" />
       <Flow d="M 376 72 L 424 72" />
-      {/* store → hybrid */}
+      {/* store → search */}
       <Flow d="M 340 98 C 340 140, 166 130, 166 182" />
       {/* Lane 2 */}
       <Flow d="M 78 200 L 128 200" />
@@ -145,13 +145,13 @@ function ContextArchitecture() {
         ))}
       </g>
       <line x1={494} y1={94} x2={516} y2={124} stroke="var(--line-strong)" strokeDasharray="2 3" />
-      <text x={548} y={186} textAnchor="end" className="fill-muted font-mono text-[8px]">
+      <text x={548} y={179} textAnchor="end" className="fill-muted font-mono text-[8px]">
         knowledge graph
       </text>
 
       <Box x={44} y={200} w={68} label="query" />
-      <Box x={166} y={200} label="hybrid" sub="RRF fusion" w={84} />
-      <Box x={276} y={200} label="rerank" sub="evidence" />
+      <Box x={166} y={200} label="search" sub="vector+keyword" w={84} />
+      <Box x={276} y={200} label="inspect" sub="evidence" />
       <Box x={400} y={200} label="MCP" sub="context server" accent />
       <g transform="translate(476 186)">
         <rect width={72} height={28} rx={14} fill="var(--ink)" />

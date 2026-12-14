@@ -96,7 +96,7 @@ export const portfolio: Portfolio = {
       year: null,
       featured: true,
       summary:
-        "Ingests PDFs, retrieves the right evidence with hybrid search fused by Reciprocal Rank Fusion and reranking, and keeps long-term and episodic memory that AI tools can search over MCP.",
+        "Ingests PDFs, retrieves evidence with vector and keyword search, and keeps long-term and episodic memory that AI tools can search over MCP. Includes an evaluation suite comparing vector, hybrid RRF and reranked retrieval.",
       stack: [
         "Python",
         "FastAPI",
@@ -111,9 +111,9 @@ export const portfolio: Portfolio = {
       ],
       features: [
         "PDF ingestion & document retrieval",
-        "Semantic & vector search",
-        "Hybrid retrieval with RRF",
-        "Reranking & evidence inspection",
+        "Vector & keyword search",
+        "Evidence inspection",
+        "Retrieval evaluation: vector vs hybrid RRF vs reranked",
         "Long-term & episodic memory",
         "Knowledge graph of entities",
         "MCP-based context search",
@@ -122,7 +122,7 @@ export const portfolio: Portfolio = {
         {
           label: "Recall@1",
           value: "77.8% → 88.9%",
-          note: "after retrieval optimisation, on a 9-query evaluation set",
+          note: "vector vs hybrid RRF retrieval, on a 9-query evaluation set",
         },
       ],
       overview:
@@ -130,26 +130,26 @@ export const portfolio: Portfolio = {
       problem:
         "LLMs only know what fits in their prompt. Useful knowledge is scattered across documents and past sessions, and a single retrieval method often returns passages that are close, but not the right ones.",
       solution:
-        "A FastAPI service that ingests PDFs into PostgreSQL with pgvector on Supabase, combines semantic and vector search through Reciprocal Rank Fusion, reranks the candidates with inspectable evidence, keeps long-term and episodic memory plus a knowledge graph of entities, and exposes all of it to AI clients over MCP.",
+        "A FastAPI service that ingests PDFs into PostgreSQL with pgvector on Supabase, retrieves with vector and keyword search and shows the evidence behind each answer, keeps long-term and episodic memory plus a knowledge graph of entities, and exposes all of it to AI clients over MCP.",
       architecture: [
         { label: "Ingest", detail: "PDFs are parsed and prepared for indexing." },
-        { label: "Embed", detail: "Content is converted to embeddings for semantic and vector search." },
+        { label: "Embed", detail: "Content is converted to embeddings for vector search." },
         { label: "Store", detail: "PostgreSQL with pgvector, hosted on Supabase, holds vectors and metadata." },
-        { label: "Retrieve", detail: "Semantic and vector search results are fused with Reciprocal Rank Fusion (RRF)." },
-        { label: "Rerank", detail: "Candidates are reranked, and the supporting evidence can be inspected." },
+        { label: "Retrieve", detail: "Vector search with a keyword fallback finds the relevant passages." },
+        { label: "Inspect", detail: "The passages, memories and graph relationships behind an answer can be inspected." },
         { label: "Remember", detail: "Long-term and episodic memory, plus a knowledge graph linking related entities." },
         { label: "Serve", detail: "Context search is exposed to AI clients over MCP; Groq powers LLM inference." },
       ],
       implementation: [
         "Python + FastAPI service layer over PostgreSQL, Supabase and pgvector.",
-        "PDF ingestion pipeline with embeddings for semantic and vector search.",
-        "Hybrid retrieval that fuses multiple rankings with Reciprocal Rank Fusion (RRF).",
-        "Reranking stage with evidence inspection, so it is clear why a passage was returned.",
+        "PDF ingestion pipeline with embeddings for vector search.",
+        "Live retrieval that uses vector search with a keyword fallback.",
+        "Context Inspector that shows the passages, memories and relationships behind an answer.",
         "Long-term and episodic memory, and a knowledge graph of relationships between entities.",
         "MCP-based context search so AI tools can query ContextOS directly.",
-        "Retrieval optimisation raised Recall@1 from 77.8% to 88.9% on a 9-query evaluation set.",
+        "Evaluation suite comparing vector, hybrid (Reciprocal Rank Fusion) and reranked retrieval. Hybrid raised Recall@1 from 77.8% to 88.9% on a 9-query set; reranking added latency without improving it further. Hybrid is not yet wired into live chat.",
       ],
-      links: { repo: "https://github.com/shubhampawar4841/Contextos", demo: null },
+      links: { repo: "https://github.com/PrathamDhanawade/Contextos", demo: null },
       preview: "context",
     },
     {
