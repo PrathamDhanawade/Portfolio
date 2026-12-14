@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Magnetic } from "@/components/interactive/Magnetic";
 import { Reveal } from "@/components/interactive/Reveal";
 import { buttonVariants } from "@/components/ui/Button";
+import { GlassButton, GlassPane } from "@/components/ui/Glass";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -38,7 +39,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden py-28 md:py-40">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[38rem] [background:radial-gradient(ellipse_60%_55%_at_50%_100%,color-mix(in_oklab,var(--violet)_14%,transparent),transparent)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[38rem] [background:radial-gradient(ellipse_32%_46%_at_30%_62%,color-mix(in_oklab,var(--violet)_20%,transparent),transparent),radial-gradient(ellipse_32%_46%_at_70%_66%,color-mix(in_oklab,var(--cyan)_18%,transparent),transparent),radial-gradient(ellipse_60%_55%_at_50%_100%,color-mix(in_oklab,var(--violet)_14%,transparent),transparent)]"
       />
       <div aria-hidden className="bg-blueprint pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_55%_60%_at_50%_70%,black,transparent)]" />
 
@@ -66,30 +67,26 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div data-glass-backdrop="" className="mt-10 flex flex-wrap items-center justify-center gap-3">
             {email ? (
               <>
                 <Magnetic>
-                  <a href={`mailto:${email}`} className={buttonVariants({ size: "lg" })}>
+                  <GlassButton href={`mailto:${email}`} size="lg">
                     <Mail className="size-4" aria-hidden />
                     Start a conversation
-                  </a>
+                  </GlassButton>
                 </Magnetic>
-                <button
-                  type="button"
-                  onClick={() => copyText(email, "Email copied")}
-                  className={buttonVariants({ variant: "secondary", size: "lg" })}
-                >
+                <GlassButton variant="secondary" size="lg" onClick={() => copyText(email, "Email copied")}>
                   <Copy className="size-4" aria-hidden />
                   Copy email
-                </button>
+                </GlassButton>
               </>
             ) : profile.socials.linkedin ? (
               <Magnetic>
-                <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className={buttonVariants({ size: "lg" })}>
+                <GlassButton href={profile.socials.linkedin} target="_blank" rel="noreferrer" size="lg">
                   <LinkedInIcon className="size-4" />
                   Message me on LinkedIn
-                </a>
+                </GlassButton>
               </Magnetic>
             ) : (
               <span className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "pointer-events-none text-muted")}>
@@ -121,8 +118,10 @@ export function Contact() {
                       href={href}
                       target={href.startsWith("mailto:") ? undefined : "_blank"}
                       rel="noreferrer"
-                      className="glass group block rounded-2xl border border-line p-5 transition-[border-color,box-shadow,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-line-strong hover:shadow-lift"
+                      data-glass-skip=""
+                      className="group relative isolate block rounded-2xl p-5 transition-transform duration-500 ease-out-expo hover:-translate-y-1"
                     >
+                      <GlassPane tint={0.42} />
                       {inner}
                     </a>
                   ) : (

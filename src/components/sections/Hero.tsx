@@ -11,7 +11,7 @@ import { useIntroDone } from "@/lib/intro";
 import { scrollToId } from "@/lib/scroll";
 import { parseAccent } from "@/lib/utils";
 import { Magnetic } from "@/components/interactive/Magnetic";
-import { buttonVariants } from "@/components/ui/Button";
+import { GlassButton } from "@/components/ui/Glass";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 
 const ContextCore = dynamic(() => import("@/components/visuals/ContextCore"), {
@@ -86,7 +86,7 @@ export function Hero() {
           className="relative z-10 flex flex-col justify-center"
         >
           <motion.div variants={fade} className="flex flex-wrap items-center gap-3">
-            <span className="glass inline-flex items-center gap-2 rounded-full border border-line py-1.5 pr-3.5 pl-2.5 text-[12.5px] text-ink-2 shadow-soft">
+            <span className="glass inline-flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2.5 text-[12.5px] text-ink-2">
               <span className="relative flex size-2">
                 {profile.availability.open && (
                   <span className="animate-ping-soft absolute inset-0 rounded-full bg-emerald-500" />
@@ -143,21 +143,17 @@ export function Hero() {
             {profile.intro}
           </motion.p>
 
-          <motion.div variants={fade} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div variants={fade} data-glass-backdrop="" className="mt-9 flex flex-wrap items-center gap-3">
             <Magnetic>
-              <button type="button" onClick={() => scrollToId("work")} className={buttonVariants({ size: "lg" })}>
+              <GlassButton size="lg" onClick={() => scrollToId("work")}>
                 View my work
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
-              </button>
+              </GlassButton>
             </Magnetic>
             <Magnetic>
-              <button
-                type="button"
-                onClick={() => scrollToId("contact")}
-                className={buttonVariants({ variant: "secondary", size: "lg" })}
-              >
+              <GlassButton variant="secondary" size="lg" onClick={() => scrollToId("contact")}>
                 Let&apos;s connect
-              </button>
+              </GlassButton>
             </Magnetic>
             <span aria-hidden className="mx-1 hidden h-6 w-px bg-line-strong sm:block" />
             <SocialLinks />

@@ -16,7 +16,10 @@
   --violet-ink: #5536e6;
   --cyan: #06b6d4;
   --cyan-ink: #0e7490;
-  --glass: rgb(255 255 255 / 0.7);
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-hi: rgb(255 255 255 / 0.84);
+  --glass-rim: rgb(255 255 255 / 0.95);
+  --glass-rim-low: rgb(109 74 255 / 0.1);
   --sh-soft: 0 1px 2px rgb(14 15 18 / 0.04), 0 8px 24px -12px rgb(14 15 18 / 0.12);
   --sh-lift: 0 1px 2px rgb(14 15 18 / 0.05), 0 24px 48px -24px rgb(40 24 120 / 0.25);
   --grid: rgb(14 15 18 / 0.045);
@@ -36,7 +39,10 @@
   --violet-ink: #a996ff;
   --cyan: #22d3ee;
   --cyan-ink: #67e8f9;
-  --glass: rgb(17 17 20 / 0.65);
+  --glass: rgb(17 17 20 / 0.66);
+  --glass-hi: rgb(38 38 46 / 0.76);
+  --glass-rim: rgb(255 255 255 / 0.2);
+  --glass-rim-low: rgb(139 112 255 / 0.14);
   --sh-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
   --sh-lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 48px -24px rgb(109 74 255 / 0.35);
   --grid: rgb(255 255 255 / 0.035);
@@ -131,10 +137,16 @@
   border: 1px solid var(--line);
 }
 
+/* Frosted glass composited by the browser, for bars pinned over the scrolling page. */
 @utility glass {
-  background: var(--glass);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  background: linear-gradient(180deg, var(--glass-hi), var(--glass));
+  border: 1px solid var(--line);
+  /* Unprefixed only: the build adds -webkit-. With both written here it drops this one. */
+  backdrop-filter: saturate(1.8) blur(18px);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 var(--glass-rim-low),
+    var(--sh-soft);
 }
 
 @utility bg-blueprint {

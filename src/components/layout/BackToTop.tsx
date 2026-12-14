@@ -24,7 +24,8 @@ export function BackToTop() {
           exit={{ opacity: 0, scale: 0.8, y: 12 }}
           whileHover={{ y: -3 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="glass group fixed right-4 bottom-4 z-40 flex size-12 items-center justify-center rounded-full border border-line shadow-soft md:right-6 md:bottom-6"
+          data-glass-skip=""
+          className="glass group fixed right-4 bottom-4 z-40 flex size-12 items-center justify-center rounded-full md:right-6 md:bottom-6"
         >
           <svg viewBox="0 0 48 48" className="absolute inset-0 size-full -rotate-90" aria-hidden>
             <circle cx="24" cy="24" r="22" fill="none" stroke="var(--line)" strokeWidth="1.5" />

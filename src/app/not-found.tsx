@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/Button";
+import { GlassButton } from "@/components/ui/Glass";
 
 export default function NotFound() {
   return (
@@ -9,9 +8,9 @@ export default function NotFound() {
         This page <span className="font-serif font-normal italic">doesn&apos;t exist.</span>
       </h1>
       <p className="mt-5 max-w-md text-muted">The link may be broken, or the page may have moved.</p>
-      <Link href="/" className={buttonVariants({ className: "mt-9" })}>
+      <GlassButton href="/" className="mt-9">
         Back to home
-      </Link>
+      </GlassButton>
     </section>
   );
 }

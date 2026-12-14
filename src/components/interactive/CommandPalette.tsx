@@ -20,6 +20,7 @@ import { copyText, emit, EVENTS } from "@/lib/events";
 import { getLenis, scrollToId } from "@/lib/scroll";
 import { SECTIONS } from "@/lib/utils";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GlassPane } from "@/components/ui/Glass";
 
 /** Ctrl+K / ⌘K command palette. Every item performs a real action. */
 export function CommandPalette() {
@@ -67,11 +68,13 @@ export function CommandPalette() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[80] bg-bg/50 backdrop-blur-[3px]" />
+        <Dialog.Overlay className="fixed inset-0 z-[80] bg-bg/40" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-[14vh] left-1/2 z-[81] w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-lift outline-none"
+          data-glass-skip=""
+          className="fixed top-[14vh] left-1/2 isolate z-[81] w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 rounded-3xl outline-none"
         >
+          <GlassPane tint={0.78} blur={10} />
           <Dialog.Title className="sr-only">Command palette</Dialog.Title>
           <Command label="Command palette" loop>
       <div className="flex items-center gap-3 border-b border-line px-4">
@@ -167,7 +170,7 @@ function Item({
   return (
     <Command.Item
       {...props}
-      className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-ink-2 transition-colors data-[disabled=true]:hidden data-[selected=true]:bg-surface-2 data-[selected=true]:text-ink"
+      className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-ink-2 transition-colors data-[disabled=true]:hidden data-[selected=true]:bg-ink/[0.07] data-[selected=true]:text-ink"
     >
       <span className="flex size-4 items-center justify-center text-muted group-data-[selected=true]:text-violet [&_svg]:size-4">
         {icon}

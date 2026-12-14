@@ -72,6 +72,7 @@ export function Cursor() {
   return (
     <motion.div
       aria-hidden
+      data-glass-skip=""
       className="cursor-ring pointer-events-none fixed top-0 left-0 z-[100]"
       style={{ x: sx, y: sy }}
     >

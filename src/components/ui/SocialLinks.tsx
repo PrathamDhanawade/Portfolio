@@ -1,5 +1,6 @@
 import { profile } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
+import { GlassButton } from "./Glass";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 const ITEMS = [
@@ -13,19 +14,13 @@ const ITEMS = [
  */
 export function SocialLinks({ className }: { className?: string }) {
   return (
-    <ul className={cn("flex items-center gap-1", className)}>
+    <ul className={cn("flex items-center gap-2", className)}>
       {ITEMS.map(({ key, label, Icon, href }) => (
         <li key={key}>
           {href ? (
-            <a
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={label}
-              className="inline-flex size-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
-            >
+            <GlassButton href={href} target="_blank" rel="noreferrer" aria-label={label} variant="secondary" size="icon" className="size-12 text-ink-2 hover:text-ink">
               <Icon className="size-[18px]" />
-            </a>
+            </GlassButton>
           ) : (
             <span
               title={`${label} link coming soon`}

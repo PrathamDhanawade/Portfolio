@@ -10,6 +10,7 @@ import { openPalette } from "@/lib/events";
 import { isMac, useIsClient } from "@/lib/hooks";
 import { cn, SECTIONS } from "@/lib/utils";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GlassPane } from "@/components/ui/Glass";
 import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -47,11 +48,20 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
       <nav
         aria-label="Main"
-        className={cn(
-          "mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border px-3 transition-[background-color,border-color,box-shadow] duration-500 md:px-4",
-          scrolled ? "glass border-line shadow-soft" : "border-transparent bg-transparent",
-        )}
+        data-glass-skip=""
+        className="relative isolate mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-3 md:px-4"
       >
+        <AnimatePresence>
+          {scrolled && (
+            <motion.div
+              className="glass absolute inset-0 -z-10 rounded-[inherit]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+            />
+          )}
+        </AnimatePresence>
         <SectionLink id="top" className="group flex items-center gap-2.5 rounded-lg" aria-label={`${profile.name} — home`}>
           <span className="flex size-8 items-center justify-center rounded-lg border border-line-strong bg-surface font-mono text-[12px] font-semibold tracking-tight shadow-soft transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg]">
             {profile.initials}
@@ -73,7 +83,7 @@ export function Navbar() {
                 {active === s.id && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full bg-surface-2"
+                    className="absolute inset-0 -z-10 rounded-full bg-ink/[0.06]"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -120,12 +130,14 @@ export function Navbar() {
                   </Dialog.Overlay>
                   <Dialog.Content asChild>
                     <motion.div
-                      className="fixed inset-x-3 top-3 z-[61] rounded-2xl border border-line bg-surface p-3 shadow-lift"
+                      data-glass-skip=""
+                      className="fixed inset-x-3 top-3 isolate z-[61] rounded-2xl p-3"
                       initial={{ opacity: 0, y: -12, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -8, scale: 0.98 }}
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     >
+                      <GlassPane tint={0.8} blur={10} />
                       <div className="flex items-center justify-between px-2 pb-2">
                         <Dialog.Title className="label-mono text-muted">Navigate</Dialog.Title>
                         <Dialog.Description className="sr-only">Site sections and links</Dialog.Description>

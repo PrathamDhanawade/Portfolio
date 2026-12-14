@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/interactive/Reveal";
 import { SectionLink } from "@/components/layout/SectionLink";
 import { buttonVariants } from "@/components/ui/Button";
+import { GlassButton, GlassOrb } from "@/components/ui/Glass";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { StatusBadge, Tag } from "@/components/ui/Tag";
 import { ProjectPreview } from "@/components/visuals/ProjectPreview";
@@ -87,18 +88,18 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <Reveal delay={0.16}>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             {project.links.repo ? (
-              <a href={project.links.repo} target="_blank" rel="noreferrer" className={buttonVariants()}>
+              <GlassButton href={project.links.repo} target="_blank" rel="noreferrer">
                 <GitHubIcon className="size-4" /> View repository
-              </a>
+              </GlassButton>
             ) : project.links.repoPending ? (
               <span className={cn(buttonVariants({ variant: "secondary" }), "pointer-events-none border-dashed text-muted")}>
                 <GitHubIcon className="size-4" /> Repository coming soon
               </span>
             ) : null}
             {project.links.demo && (
-              <a href={project.links.demo} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "secondary" })}>
+              <GlassButton href={project.links.demo} target="_blank" rel="noreferrer" variant="secondary">
                 <Globe className="size-4" aria-hidden /> Live demo <ArrowUpRight className="size-3.5" aria-hidden />
-              </a>
+              </GlassButton>
             )}
           </div>
         </Reveal>
@@ -215,9 +216,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               {next.title}
             </span>
           </span>
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-full border border-line-strong transition-all duration-500 ease-out-expo group-hover:border-ink group-hover:bg-ink group-hover:text-bg">
-            <ArrowRight className="size-5" aria-hidden />
-          </span>
+          <GlassOrb trigger=".group" className="size-14 shrink-0">
+            <ArrowRight className="size-5" />
+          </GlassOrb>
         </Link>
       </div>
     </article>

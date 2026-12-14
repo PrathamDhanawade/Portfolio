@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { Project } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { GlassOrb } from "@/components/ui/Glass";
 import { StatusBadge, Tag } from "@/components/ui/Tag";
 import { ProjectPreview } from "@/components/visuals/ProjectPreview";
 
@@ -70,7 +71,12 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="relative border-t border-line bg-surface-2/60 p-4 md:p-8 lg:col-span-7 lg:border-t-0 lg:border-l">
-        <div aria-hidden className="bg-blueprint absolute inset-0 opacity-80" />
+        <div data-glass-backdrop="" className="absolute inset-0">
+          <div aria-hidden className="bg-blueprint absolute inset-0 opacity-80" />
+          <GlassOrb trigger=".group" className="absolute top-5 right-5 size-11">
+            <ArrowUpRight className="size-[18px]" />
+          </GlassOrb>
+        </div>
         <div className="relative flex h-full items-center">
           <ProjectPreview kind={project.preview} className="w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.015]" />
         </div>
@@ -91,7 +97,12 @@ export function ProjectCard({ project }: { project: Project }) {
       )}
     >
       <div className="relative border-b border-line bg-surface-2/60 p-5">
-        <div aria-hidden className="bg-blueprint absolute inset-0 opacity-80" />
+        <div data-glass-backdrop="" className="absolute inset-0 z-10">
+          <div aria-hidden className="bg-blueprint absolute inset-0 -z-10 opacity-80" />
+          <GlassOrb trigger=".group" className="absolute top-4 right-4 size-10">
+            <ArrowUpRight className="size-4" />
+          </GlassOrb>
+        </div>
         <ProjectPreview kind={project.preview} className="relative transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]" />
       </div>
       <div className="relative flex flex-1 flex-col p-6">
@@ -107,10 +118,6 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
       </div>
-      <ArrowUpRight
-        className="absolute top-5 right-5 size-4 text-muted opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-        aria-hidden
-      />
     </Link>
   );
 }

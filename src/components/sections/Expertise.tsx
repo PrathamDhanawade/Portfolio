@@ -6,12 +6,18 @@ import { useRef, useState } from "react";
 import { projectsUsing, skills } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GlassLens } from "@/components/liquid-glass/glass-lens";
+import { useGlassReady } from "@/lib/glass";
+import { useMediaQuery } from "@/lib/hooks";
 import { Reveal } from "@/components/interactive/Reveal";
 
 export function Expertise() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const category = skills[active];
+  // The lens needs a fixed track; on small screens the tabs scroll sideways instead.
+  const stacked = useMediaQuery("(min-width: 64rem)");
+  const glassReady = useGlassReady();
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const keys: Record<string, number> = {
@@ -47,8 +53,10 @@ export function Expertise() {
             aria-label="Skill categories"
             aria-orientation="vertical"
             onKeyDown={onKeyDown}
-            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:col-span-4 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0"
+            data-glass-host=""
+            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:col-span-4 lg:mx-0 lg:flex-col lg:gap-1 lg:self-start lg:overflow-visible lg:rounded-[20px] lg:bg-ink/[0.045] lg:p-1.5"
           >
+            <GlassLens value={active} orientation="vertical" disabled={!stacked || !glassReady} />
             {skills.map((c, i) => {
               const selected = i === active;
               return (
@@ -64,22 +72,22 @@ export function Expertise() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(i)}
                   className={cn(
-                    "group relative flex shrink-0 items-center gap-4 rounded-xl border px-4 py-3 text-left transition-colors duration-300 lg:py-4",
-                    selected ? "border-line-strong bg-surface shadow-soft" : "border-transparent hover:bg-surface/60",
+                    "group relative flex shrink-0 cursor-pointer items-center gap-4 rounded-[14px] px-4 py-3 text-left transition-colors duration-300 select-none lg:py-4",
+                    !selected && "hover:bg-surface/50",
                   )}
                 >
                   {selected && (
-                    <motion.span
-                      layoutId="skill-indicator"
-                      className="absolute top-3 bottom-3 left-0 hidden w-[2px] rounded-full bg-gradient-to-b from-violet to-cyan lg:block"
-                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    <span
+                      aria-hidden
+                      data-glass-highlight=""
+                      className="absolute inset-0 rounded-[14px] bg-surface shadow-soft max-lg:border max-lg:border-line-strong [[data-glass-moving]_&]:opacity-0"
                     />
                   )}
-                  <span className={cn("font-mono text-[11px]", selected ? "text-violet-ink" : "text-muted")}>0{i + 1}</span>
-                  <span className={cn("text-[14.5px] font-medium tracking-tight whitespace-nowrap", selected ? "text-ink" : "text-ink-2")}>
+                  <span className={cn("relative z-20 font-mono text-[11px]", selected ? "text-violet-ink" : "text-muted")}>0{i + 1}</span>
+                  <span className={cn("relative z-20 text-[14.5px] font-medium tracking-tight whitespace-nowrap", selected ? "text-ink" : "text-ink-2")}>
                     {c.title}
                   </span>
-                  <span className="ml-auto hidden font-mono text-[11px] text-muted lg:inline">{c.skills.length}</span>
+                  <span className="relative z-20 ml-auto hidden font-mono text-[11px] text-muted lg:inline">{c.skills.length}</span>
                 </button>
               );
             })}
