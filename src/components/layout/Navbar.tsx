@@ -11,6 +11,8 @@ import { isMac, useIsClient } from "@/lib/hooks";
 import { cn, SECTIONS } from "@/lib/utils";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { GlassPane } from "@/components/ui/Glass";
+import { GlassLens } from "@/components/liquid-glass/glass-lens";
+import { useGlassReady } from "@/lib/glass";
 import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -41,6 +43,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const client = useIsClient();
   const mac = client && isMac();
+  const glassReady = useGlassReady();
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
 
@@ -69,28 +72,36 @@ export function Navbar() {
           <span className="hidden text-sm font-medium tracking-tight sm:inline">{profile.name}</span>
         </SectionLink>
 
-        <ul className="hidden items-center gap-0.5 lg:flex">
-          {SECTIONS.map((s) => (
-            <li key={s.id}>
-              <SectionLink
-                id={s.id}
-                aria-current={active === s.id ? "true" : undefined}
-                className={cn(
-                  "relative rounded-full px-3 py-1.5 text-[13px] transition-colors",
-                  active === s.id ? "text-ink" : "text-muted hover:text-ink",
-                )}
-              >
-                {active === s.id && (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full bg-ink/[0.06]"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
-                {s.label}
-              </SectionLink>
-            </li>
-          ))}
+        {/* The active section's pill is a liquid glass lens: it travels as you scroll or click. */}
+        <ul data-glass-host="" className="relative isolate hidden items-center gap-0.5 rounded-full bg-ink/[0.045] p-1 lg:flex">
+          <GlassLens value={active} orientation="horizontal" disabled={!glassReady} />
+          {SECTIONS.map((s) => {
+            const current = active === s.id;
+            return (
+              <li key={s.id}>
+                <SectionLink
+                  id={s.id}
+                  aria-current={current ? "true" : undefined}
+                  className={cn(
+                    "group/nav relative flex h-8 items-center rounded-full px-3.5 text-[13px] transition-colors duration-200 select-none [[data-glass-moving]_&]:transition-none",
+                    current ? "text-ink [[data-glass-traveling]_&]:text-muted" : "text-muted hover:text-ink",
+                  )}
+                >
+                  {/* What the lens slides between. Hidden from assistive tech: the link is what they read. */}
+                  <span aria-hidden role="tab" className="absolute inset-0 rounded-full">
+                    {current && (
+                      <span
+                        data-glass-highlight=""
+                        className="absolute inset-0 rounded-full bg-surface shadow-soft [[data-glass-moving]_&]:opacity-0"
+                      />
+                    )}
+                  </span>
+                  {/* Clicks pass through the label to the layer above, then bubble up to the link. */}
+                  <span className="pointer-events-none relative z-20">{s.label}</span>
+                </SectionLink>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-1">
