@@ -4,10 +4,11 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Command, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { profile } from "@/content/portfolio";
 import { openPalette } from "@/lib/events";
 import { isMac, useIsClient } from "@/lib/hooks";
+import { getScrollTarget, subscribeScrollTarget } from "@/lib/scroll";
 import { cn, SECTIONS } from "@/lib/utils";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { GlassPane } from "@/components/ui/Glass";
@@ -16,21 +17,32 @@ import { useGlassReady } from "@/lib/glass";
 import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
 
+/**
+ * The section under the reading line (47.5% down the viewport). An observer watching a thin band
+ * at that line says when a section edge crosses it; the sections are then measured, so the answer
+ * comes from where the page is, not from the order events arrive in (that goes wrong when the page
+ * scrolls fast). Nothing runs on ordinary scroll frames.
+ */
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     if (!enabled) return;
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
+    const measure = () => {
+      const line = window.innerHeight * 0.475;
+      const hit = els.find((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= line && r.bottom > line;
+      });
+      setActive(hit?.id ?? null);
+    };
+    const io = new IntersectionObserver(measure, { rootMargin: "-47.5% 0px -52.5% 0px" });
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    window.addEventListener("resize", measure);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [enabled]);
   return enabled ? active : null;
 }
@@ -38,7 +50,11 @@ function useActiveSection(enabled: boolean) {
 export function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const active = useActiveSection(onHome);
+  const passing = useActiveSection(onHome);
+  // While a click scrolls the page, show where it is going, not each section it passes:
+  // the glass then travels once, straight to the destination.
+  const heading = useSyncExternalStore(subscribeScrollTarget, getScrollTarget, () => null);
+  const active = onHome && heading ? heading : passing;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const client = useIsClient();
