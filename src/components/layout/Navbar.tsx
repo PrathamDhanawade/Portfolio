@@ -12,6 +12,7 @@ import { getScrollTarget, subscribeScrollTarget } from "@/lib/scroll";
 import { cn, SECTIONS } from "@/lib/utils";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { GlassPane } from "@/components/ui/Glass";
+import { Logo } from "@/components/ui/Logo";
 import { GlassLens } from "@/components/liquid-glass/glass-lens";
 import { useGlassReady } from "@/lib/glass";
 import { SectionLink } from "./SectionLink";
@@ -82,8 +83,8 @@ export function Navbar() {
           )}
         </AnimatePresence>
         <SectionLink id="top" className="group flex items-center gap-2.5 rounded-lg" aria-label={`${profile.name} — home`}>
-          <span className="flex size-8 items-center justify-center rounded-lg border border-line-strong bg-surface font-mono text-[12px] font-semibold tracking-tight shadow-soft transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg]">
-            {profile.initials}
+          <span className="flex size-8 items-center justify-center rounded-lg border border-line-strong bg-surface shadow-soft transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg]">
+            <Logo className="size-[22px]" />
           </span>
           <span className="hidden text-sm font-medium tracking-tight sm:inline">{profile.name}</span>
         </SectionLink>

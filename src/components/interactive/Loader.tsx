@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { introAlreadySeen, markIntroDone } from "@/lib/intro";
-import { profile } from "@/content/portfolio";
+import { Logo } from "@/components/ui/Logo";
 
 const DURATION = 650;
 
@@ -38,8 +38,8 @@ export function Loader() {
             className="flex w-56 flex-col items-center gap-5"
             exit={{ y: -12, opacity: 0, transition: { duration: 0.35 } }}
           >
-            <div className="flex size-10 items-center justify-center rounded-xl border border-line-strong bg-surface font-mono text-sm font-semibold tracking-tight shadow-soft">
-              {profile.initials}
+            <div className="flex size-10 items-center justify-center rounded-xl border border-line-strong bg-surface shadow-soft">
+              <Logo className="size-7" />
             </div>
             <div className="h-px w-full overflow-hidden bg-line">
               <div

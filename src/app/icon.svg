@@ -6,6 +6,8 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#0e0f12"/>
-  <circle cx="32" cy="32" r="17" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="3 4"/>
-  <circle cx="32" cy="32" r="9" fill="url(#g)"/>
+  <g transform="translate(4.5 3.5) scale(1.72)">
+    <path fill="#ececef" fill-rule="evenodd" d="M9 6.5h8a7 7 0 0 1 0 14h-3.6V25a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2zM17.2 9.3q.45 3.45 3.9 3.95q-3.45.5-3.9 3.95q-.45-3.45-3.9-3.95q3.45-.5 3.9-3.95z"/>
+    <circle cx="23.5" cy="25" r="2.2" fill="url(#g)"/>
+  </g>
 </svg>

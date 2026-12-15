@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/portfolio";
+import { LOGO } from "@/components/ui/Logo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -33,11 +34,18 @@ export function renderOg({ eyebrow, title, subtitle }: { eyebrow: string; title:
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 22,
-              fontWeight: 700,
             }}
           >
-            {profile.initials}
+            <svg width="40" height="40" viewBox={LOGO.viewBox}>
+              <defs>
+                <linearGradient id="og-logo" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor={LOGO.from} />
+                  <stop offset="1" stopColor={LOGO.to} />
+                </linearGradient>
+              </defs>
+              <path fill="#0e0f12" fillRule="evenodd" d={LOGO.letter} />
+              <circle {...LOGO.dot} fill="url(#og-logo)" />
+            </svg>
           </div>
           <div style={{ fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#5f636e" }}>{eyebrow}</div>
         </div>
